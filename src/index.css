@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #081c2e;
+    color: #f8fafc;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-typing {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-45vh) translateX(10px) scale(1);
+    opacity: 0.35;
+  }
+  85% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-95vh) translateX(-8px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes beamSway {
+  0%, 100% {
+    transform: skewX(-18deg) translateX(0px);
+    opacity: 0.16;
+  }
+  50% {
+    transform: skewX(-15deg) translateX(18px);
+    opacity: 0.24;
+  }
+}
+
+@keyframes subBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+@keyframes propellerSpin {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.22);
+  }
+}
+
+@keyframes wrongShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes floatScore {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-48px) scale(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes popRing {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-bubble {
+  animation: bubbleRise var(--bubble-dur, 12s) linear infinite;
+}
+
+.animate-beam {
+  animation: beamSway 9s ease-in-out infinite;
+}
+
+.animate-sub-bob {
+  animation: subBob 3.2s ease-in-out infinite;
+}
+
+.animate-propeller {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: propellerSpin 0.18s linear infinite;
+}
+
+.animate-wrong-shake {
+  animation: wrongShake 0.28s ease-out;
+}
+
+.animate-float-score {
+  animation: floatScore 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop-ring {
+  animation: popRing 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bubble,
+  .animate-beam,
+  .animate-sub-bob,
+  .animate-propeller {
+    animation: none !important;
+  }
+}

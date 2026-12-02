@@ -1,0 +1,6 @@
+{
+  "name": "Bắn Cá Mập - Tập Gõ Lớp 1",
+  "description": "Trò chơi bắn cá mập luyện gõ chữ cái và từ vựng đơn giản cho học sinh lớp 1 với độ khó tăng dần.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
